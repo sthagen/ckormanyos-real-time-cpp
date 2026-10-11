@@ -31,11 +31,11 @@ TGT_ALLFLAGS  = -O3                                            \
                 -pthread                                       \
                 -lpthread
 
-TGT_CFLAGS    = -std=c99                                       \
+TGT_CFLAGS    = -std=c11                                       \
                 -Wunsuffixed-float-constants                   \
                 $(TGT_ALLFLAGS)
 
-TGT_CXXFLAGS  = -std=c++14                                     \
+TGT_CXXFLAGS  = -std=c++17                                     \
                 $(TGT_ALLFLAGS)
 
 TGT_INCLUDES  =
