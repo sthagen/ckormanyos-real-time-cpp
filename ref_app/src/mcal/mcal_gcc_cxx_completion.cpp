@@ -68,7 +68,9 @@ extern "C"
 
   struct stat;
 
+  #if !defined(__clang__)
   int         fprintf             (FILE*, const char*, ... );
+  #endif
   void        abort               ()                        __attribute__((noreturn));
   int         atexit              (void (*)());
   int         at_quick_exit       (void (*)());
@@ -92,7 +94,9 @@ extern "C"
 
   // Implementations of patched functions.
 
+  #if !defined(__clang__)
   int         fprintf             (FILE*, const char*, ... )          { return -1; }
+  #endif
   void        abort               ()                                  { for(;;) { mcal::cpu::nop(); } }
   int         atexit              (void (*)())                        { return 0; }
   int         at_quick_exit       (void (*)())                        { return 0; }
@@ -143,10 +147,32 @@ void mcal_gcc_cxx_dummy()
 
 namespace std
 {
-  [[noreturn]]
-  void __throw_out_of_range_fmt(char const*, ...)  { for(;;) { ; } }
+  [[noreturn]] auto __throw_out_of_range_fmt(char const*, ...) -> void { for(;;) { ; } }
 
+  [[noreturn]] auto __throw_logic_error(const char*) -> void { for(;;) { ; } }
+
+  [[noreturn]] auto __throw_length_error(const char*) -> void { for(;;) { ; } }
+
+  [[noreturn]] auto __throw_bad_alloc() -> void { for(;;) { ; } }
+
+  [[noreturn]] auto __throw_bad_function_call() -> void { for(;;) { ; } }
+
+  auto _Hash_bytes(const void* ptr, std::size_t len, std::size_t seed) -> std::size_t
+  {
+    const auto* bytes = static_cast<const unsigned char*>(ptr);
+    std::uint64_t hash = seed;
+
+    for(std::size_t index = 0U; index < len; ++index)
+    {
+      hash = (hash ^ static_cast<std::size_t>(bytes[index])) * std::uint64_t(16777619U);
+    }
+
+    return static_cast<std::size_t>(hash);
+  }
+
+  #if !defined(__clang__)
   using ::fprintf;
+  #endif
 
   using ::atexit;
 }

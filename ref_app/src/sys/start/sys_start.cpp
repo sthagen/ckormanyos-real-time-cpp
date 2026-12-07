@@ -8,6 +8,8 @@
 #include <mcal/mcal.h>
 #include <os/os.h>
 
+//#define TEST_STL_SANITY
+
 #include <util/utility/util_attribute.h>
 
 #if (defined(__XTENSA__) && !defined(CONFIG_IDF_TARGET_ESP32S3))
@@ -25,9 +27,19 @@ auto main() -> int
   // Initialize the microcontroller abstraction layer.
   mcal::init();
 
-  // Start the multitasking scheduler. This does not return.
-  // Handle an unexpected return from main() in the startup code.
-  os::start_os();
+  #if defined(TEST_STL_SANITY)
+  // Perform sanity tests of the STL if activated.
+  // Depending on the situation, this could be the
+  // self-written STL or the compiler's own STL.
+
+  extern auto test_stl_sanity_all() -> bool;
+  if(test_stl_sanity_all())
+  #endif
+  {
+    // Start the multitasking scheduler. This does not return.
+    // Handle an unexpected return from main() in the startup code.
+    os::start_os();
+  }
 
   #if (defined(__XTENSA__) && !defined(CONFIG_IDF_TARGET_ESP32S3))
   return 0;

@@ -46,7 +46,7 @@ The result is LED on for one second, LED off for one second.
 The LED application runs cyclically and perpetually
 without break or pause.
 
-The reference application is compatible with C++14, 17, 20, 23 and beyond.
+The reference application is compatible with C++20, 23 and beyond.
 
 ## Portability
 
@@ -90,7 +90,7 @@ The reference application supports the following targets (in alpha-numeric order
 | `stm32l100c`                           | STMicroelectronics(R) STM32L100 ARM(R) Cortex(R)-M3         | X             |
 | `stm32l152`                            | STMicroelectronics(R) STM32L152 ARM(R) Cortex(R)-M3         |               |
 | `stm32l432`                            | STMicroelectronics(R) STM32L432 ARM(R) Cortex(R)-M4F        | X             |
-| `v850es_fx2`                           | Renesas(R) Electronics V850es/Fx2 upd703231                 |               |
+| `v850es_jg3`                           | Renesas(R) Electronics V850ES/JG3-L uPD70F3793              |               |
 | `wch_ch32v307`                         | WCH CH32v307 RISC-V board                                   |               |
 | `wch_ch32v307_llvm`                    | WCH CH32v307 RISC-V board (but using an LLVM toolchain)     |               |
 | `x86_64-w64-mingw32`                   | PC on `Win*`/`mingw64` via GNU/GCC x86_x64 compiler         |               |
@@ -393,13 +393,9 @@ The MICROCHIP(R) [former ATMEL(R)] AVR(R) configuration
 called `target atmega2560` runs
 on the ARDUINO(R) MEGA compatible board.
 The program toggles the orange LED on `portb.7`.
-At the moment, the environment and build for this
-target are set up for $64~\text{kByte}$ program code.
-If the fully available $128~\text{kByte}$ code space
-needs to be used, then adaptions to the compiler switches,
-linker file, startup-code and interrupt-vector table
-will likely be necessary. For this potential adaption, see also
-[issue 593](https://github.com/ckormanyos/real-time-cpp/issues/593).
+The environment and build for this target is designed
+to use the entire $256~\text{kByte}$ program code area,
+which can very helpful if your AVR project needs a little more room.
 
 The MICROCHIP(R) [former ATMEL(R)] ATmega4809 configuration
 called `target atmega4809` runs
@@ -489,9 +485,13 @@ The third ARM(R) Cortex(R)-M3 configuration (called `target stm32l152`)
 runs on the STM32L152C-DISCOVERY board commercially available from
 ST Microelectronics(R). The program toggles the blue LED on `portb.6`.
 
-The `target v850es_fx2` implementation uses a classic Renesas(R) V850es/Fx2 core.
-The upd703231 microcontroller derivative on an F-Line _Drive_ _It_
+The `target v850es_jg3` implementation uses a classic Renesas(R) V850ES/JG3-L core.
+The uPD70F3793 microcontroller derivative on a blue, plastic-housed USB plug-and-play
 starter kit is used.
+The low-level boot and startup for this project comes directly from
+[`github.com/Chalandi`](https://github.com/Chalandi)
+in the repo
+[`Chalandi/Baremetal_v850es_nosdk`](https://github.com/Chalandi/Baremetal_v850es_nosdk).
 
 The adaption for `wch_ch32v307` runs on the WCH CH32v307 board.
 It uses the RISC-V CH32v307 microcontroller from

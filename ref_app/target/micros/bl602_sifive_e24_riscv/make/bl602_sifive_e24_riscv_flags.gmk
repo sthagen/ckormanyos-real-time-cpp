@@ -16,7 +16,6 @@ GCC_VERSION  := 14.2.0
 TGT_SUFFIX    = elf
 
 TGT_ALLFLAGS  = -O2                                            \
-                -ffast-math                                    \
                 -mcpu=sifive-e24                               \
                 -mabi=ilp32                                    \
                 -msmall-data-limit=32                          \
@@ -24,7 +23,6 @@ TGT_ALLFLAGS  = -O2                                            \
 
 
 TGT_CFLAGS    = -std=c11                                       \
-                -Wunsuffixed-float-constants                   \
                 $(TGT_ALLFLAGS)
 
 TGT_CXXFLAGS  = -std=c++23                                     \

@@ -16,14 +16,12 @@ GCC_VERSION  := 14.2.0
 TGT_SUFFIX    = elf
 
 TGT_ALLFLAGS  = -O2                                            \
-                -ffast-math                                    \
                 -march=rv32imafc                               \
                 -mabi=ilp32f                                   \
                 -msmall-data-limit=16                          \
                 -falign-functions=4
 
 TGT_CFLAGS    = -std=c11                                       \
-                -Wunsuffixed-float-constants                   \
                 $(TGT_ALLFLAGS)
 
 TGT_CXXFLAGS  = -std=c++23                                     \

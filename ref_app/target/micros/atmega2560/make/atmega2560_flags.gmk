@@ -12,31 +12,32 @@
 GCC_TARGET    = avr
 GCC_PREFIX    = avr
 
-GCC_VERSION   = 15.2.0
+GCC_VERSION   = 16.2.0
 
 TGT_SUFFIX    = elf
 
-TGT_ALLFLAGS  = -Os                                                               \
+TGT_ALLFLAGS  = -O2                                                               \
                 -mmcu=atmega2560                                                  \
                 -mrelax                                                           \
                 -finline-functions                                                \
-                -finline-limit=32                                                 \
-                -fsigned-char
-
-ifeq ($(TYP_OS),WIN)
-TGT_ALLFLAGS := $(TGT_ALLFLAGS)                                                   \
+                -finline-limit=16                                                 \
+                -fsigned-char                                                     \
                 -mdouble=64                                                       \
                 -mlong-double=64
-endif
 
-TGT_CFLAGS    = -std=c11                                                          \
-                -Wunsuffixed-float-constants                                      \
+STL_PREFIX   := -isystem
+STD_CPP      := c++23
+STD_C        := c20
+
+TGT_CFLAGS    = -std=$(STD_C)                                                     \
                 $(TGT_ALLFLAGS)
 
-TGT_CXXFLAGS  = -std=c++17                                                        \
+TGT_CXXFLAGS  = -std=$(STD_CPP)                                                   \
                 $(TGT_ALLFLAGS)
 
-TGT_INCLUDES  = -I$(PATH_APP)/util/STL
+TGT_INCLUDES := $(STL_PREFIX)$(PATH_APP)/util/STL
+
+#TGT_INCLUDES := $(STL_PREFIX)$(PATH_APP)/util/STL_avr-libstdcpp/90ddfd4a/gcc16/include
 
 TGT_AFLAGS    =
 

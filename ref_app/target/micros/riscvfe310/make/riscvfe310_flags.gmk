@@ -18,7 +18,6 @@ TGT_SUFFIX    = elf
 TGT_ALLFLAGS  = -Os                                            \
                 -finline-functions                             \
                 -finline-limit=64                              \
-                -ffast-math                                    \
                 -mcpu=sifive-e31                               \
                 -mabi=ilp32                                    \
                 -march=rv32imac                                \
@@ -26,7 +25,6 @@ TGT_ALLFLAGS  = -Os                                            \
                 -falign-functions=4
 
 TGT_CFLAGS    = -std=c11                                       \
-                -Wunsuffixed-float-constants                   \
                 $(TGT_ALLFLAGS)
 
 TGT_CXXFLAGS  = -std=c++23                                     \
